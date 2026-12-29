@@ -1,0 +1,8 @@
+/* ==========================================================================
+   MeowcaFirefox 入口（由安装程序生成/维护，请勿在此文件填写配置）
+   配置请修改同目录下的 meowca/pure-mica-config.css
+   手动回滚：删除本文件与 meowca/ 目录，恢复你自己的 userChrome.css 备份，
+             并在 about:config 中按需关闭 toolkit.legacyUserProfileCustomizations.stylesheets
+   ========================================================================== */
+@import url("meowca/pure-mica-config.css");
+@import url("meowca/pure-mica.css");

@@ -1,0 +1,40 @@
+/* ==========================================================================
+   MeowcaFirefox —— 用户配置文件（唯一需要修改的文件）
+
+   修改后保存并重启 Firefox 即可生效，无需改动 pure-mica.css。
+   ========================================================================== */
+
+:root:root {
+  /* 界面明暗方案：light 或 dark（应与 Windows 的“应用模式”一致） */
+  --pm-color-scheme: light;
+
+  /* ---- 浅色 Mica（默认，Windows 应用模式 = 浅色） ---- */
+  --pm-ink: #15141a;              /* 主文字 / 图标 */
+  --pm-ink-muted: #52525e;        /* 次要文字（未选中标签等） */
+  --pm-panel: #ffffff;            /* 弹层 / 下拉 / 普通输入框的中性实色底 */
+  --pm-tab-selected: rgb(255 255 255 / 60%);   /* 选中标签罩层 */
+  --pm-tab-ring: rgb(0 0 0 / 8%);              /* 选中标签细描边，白 Wallpaper 上也能分辨形状 */
+  --pm-tab-hover: rgb(255 255 255 / 32%);      /* 未选中标签悬停罩层 */
+  --pm-field-focus: rgb(255 255 255 / 62%);    /* 地址栏/搜索框聚焦未展开时的淡染 */
+
+  /* ---- 深色 Mica 备选（Windows 应用模式切到深色时启用） ----
+     启用方法：把上面的 --pm-color-scheme 改为 dark，并用下列值替换上方对应的浅色值：
+     --pm-ink: #fbfbfe;
+     --pm-ink-muted: #cfcfd8;
+     --pm-panel: #2b2a33;
+     --pm-tab-selected: rgb(255 255 255 / 12%);
+     --pm-tab-ring: rgb(255 255 255 / 10%);
+     --pm-tab-hover: rgb(255 255 255 / 8%);
+     --pm-field-focus: rgb(0 0 0 / 28%);
+  ---------------------------------------------------------- */
+
+  /* ---- ATBC 协同（Adaptive Tab Bar Color 生效时）----
+     把 ATBC 按网站取到的颜色按下面比例叠在 Mica 上：
+     百分比越小越通透（0% = 纯 Mica），越大越接近 ATBC 原本的实色。
+     --pm-atbc-strip-alpha：顶栏 / 侧栏（标签栏区）的主色不透明度
+     --pm-atbc-tab-alpha  ：选中标签（ATBC 的 tab_selected 色）的不透明度
+     --pm-atbc-field-alpha：聚焦的地址栏 / 搜索框的淡染色不透明度 */
+  --pm-atbc-strip-alpha: 35%;
+  --pm-atbc-tab-alpha: 45%;
+  --pm-atbc-field-alpha: 55%;
+}

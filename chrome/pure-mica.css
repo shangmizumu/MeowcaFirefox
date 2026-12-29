@@ -1,0 +1,182 @@
+/* ==========================================================================
+   MeowcaFirefox —— 纯 Mica 通透层（主题本体；请勿在此填写用户配置）
+
+   用户可调参数集中在 pure-mica-config.css（由 userChrome.css 先于本文件导入）。
+
+   目标（Windows 11 + widget.windows.mica = true）：
+     · 透出 Mica：标签栏（横/竖）、地址栏、搜索框、书签栏、扩展工具栏（nav-bar）
+     · 不透出 Mica：网页内容区（不设置 browser.tabs.allow_transparent_browser，
+       也不改 browser.display.background_color，页面照常用自身不透明背景）
+
+   只做透明化与极轻的选中/聚焦罩层；不缩放、不隐藏按钮、不改下拉面板、
+   不改图标显隐——其余全部保持 Firefox 149 原生样式。
+
+   明暗：Mica 的明暗跟随 Windows 的“应用模式”，而 Firefox chrome 的
+   color-scheme 会被主题带偏，所以这里不用 light-dark()，中性色在配置文件中直接写好。
+   ========================================================================== */
+
+/* ---- 0. 中性配色（仅在无动态主题时）：只留明暗对比所需的墨色，不用任何主题色 ----
+   动态主题（ATBC 通过 theme.update 应用）激活时 [lwtheme] 存在，本块停用，
+   文字/图标/弹层颜色改由 ATBC 按对比度写入的主题色接管（见第 4 节）。 */
+:root:root:not([lwtheme]) {
+  color-scheme: var(--pm-color-scheme, light) !important;
+
+  --lwt-text-color: var(--pm-ink) !important;
+  --lwt-tab-text: var(--pm-ink) !important;
+  --toolbar-color: var(--pm-ink) !important;
+  --toolbar-field-color: var(--pm-ink) !important;
+  --toolbar-field-focus-color: var(--pm-ink) !important;
+  --tab-selected-textcolor: var(--pm-ink) !important;
+  --tab-text-color: var(--pm-ink) !important;
+  --tab-text-color-selected: var(--pm-ink) !important;
+  --tab-text-color-hover: var(--pm-ink) !important;
+  --toolbarbutton-icon-fill: var(--pm-ink) !important;
+
+  /* 输入框：其他位置的字段（书签搜索、查找栏等）用中性实色；
+     地址栏/搜索框本身由第 3 节单独透明化 */
+  --toolbar-field-background-color: var(--pm-panel) !important;
+  --toolbar-field-focus-background-color: var(--pm-panel) !important;
+  --toolbar-field-border-color: transparent !important;
+
+  /* 弹层/下拉面板：中性实色，文字可读 */
+  --arrowpanel-background: var(--pm-panel) !important;
+  --arrowpanel-color: var(--pm-ink) !important;
+  --panel-background-color: var(--pm-panel) !important;
+  --panel-color: var(--pm-ink) !important;
+  --sidebar-background-color: var(--pm-panel) !important;
+  --sidebar-text-color: var(--pm-ink) !important;
+}
+
+/* ---- 1. 壳层透明：顶栏、工具箱、侧栏整体 ---------------------------------- */
+@media (-moz-platform: windows) {
+  :root:root#main-window,
+  :root:root #navigator-toolbox,
+  :root:root #navigator-toolbox-background,
+  :root:root #titlebar,
+  :root:root #toolbar-menubar,
+  :root:root #TabsToolbar,
+  :root:root #nav-bar,
+  :root:root #PersonalToolbar,
+  :root:root #browser,
+  :root:root #sidebar-box,
+  :root:root #sidebar-main,
+  :root:root #tabbrowser-tabs,
+  :root:root .browser-toolbox-background {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+}
+
+/* ---- 2. 标签：未选中透明，选中/悬停只叠半透明罩层 ------------------------ */
+/* 标签标题/图标颜色：Firefox 会在标签元素自身上重设文字色变量，根节点覆盖不到，
+   这里直接对标签元素本身落色，避免沿用主题写入的白色字 */
+:root:root #tabbrowser-tabs .tabbrowser-tab,
+:root:root #tabbrowser-tabs .tabbrowser-tab :is(.tab-label, .tab-text, .tab-close-button) {
+  color: var(--pm-tab-fg) !important;
+}
+:root:root #tabbrowser-tabs .tabbrowser-tab:not([selected]):not(:hover) :is(.tab-label, .tab-text) {
+  color: var(--pm-tab-fg-idle) !important;
+}
+
+/* 选中标签：替换主题/ATBC 写入的实色 --tab-selected-bgcolor */
+:root:root:root .tabbrowser-tab:is([selected], [multiselected]) .tab-background {
+  background-color: var(--pm-tab-selected) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--pm-tab-ring) !important;
+}
+/* 悬停标签：半透明罩层 */
+:root:root:root .tabbrowser-tab:hover:not([selected], [multiselected]) .tab-background {
+  background-color: var(--pm-tab-hover) !important;
+  box-shadow: none !important;
+}
+/* 多选堆叠标签的实色投影去掉，避免露出不透明色块 */
+:root:root #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[small-stack] > .tab-stack > .tab-background,
+:root:root #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[big-stack] > .tab-stack > .tab-background,
+:root:root #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[small-stack] > .tab-stack > .tab-background,
+:root:root #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[big-stack] > .tab-stack > .tab-background {
+  box-shadow: none !important;
+}
+
+/* ---- 3. 地址栏、搜索框（新版 #searchbar-new 与旧版 #searchbar） ----------- */
+/* 静止：透明，透出 Mica（同时覆盖 #urlbar-background 与 .urlbar-background 两种结构） */
+#urlbar:not([open]) > .urlbar-background,
+#urlbar:not([open]) > #urlbar-background,
+#searchbar-new:not([open]) > .urlbar-background,
+#searchbar-new:not([open]) > #urlbar-background,
+#searchbar:not(:focus-within) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#searchbar {
+  border-color: transparent !important;
+}
+/* 输入容器如果被主题刷了底色，也保持透明 */
+:root:root #urlbar:not([open]) > .urlbar-input-container,
+:root:root #searchbar-new:not([open]) > .urlbar-input-container {
+  background-color: transparent !important;
+}
+
+/* 聚焦且未展开：淡染一层半透明罩，保留 Firefox 原生聚焦描边 */
+#urlbar[focused]:not([open]) > .urlbar-background,
+#urlbar[focused]:not([open]) > #urlbar-background,
+#searchbar-new:is([focused], :focus-within):not([open]) > .urlbar-background,
+#searchbar-new:is([focused], :focus-within):not([open]) > #urlbar-background,
+#searchbar:focus-within {
+  background-color: var(--pm-field-focus) !important;
+}
+#searchbar:focus-within {
+  border-color: transparent !important;
+}
+
+/* 展开的下拉结果（[open]）完全不动：沿用 Firefox / 动态主题的实色底，保证可读 */
+
+/* ---- 4. ATBC 协同层（Adaptive Tab Bar Color）-----------------------------
+   仅当 :root 带 [lwtheme]（ATBC 正在用 theme.update 按网站更新主题色）时匹配：
+   · 顶栏（含地址栏/搜索框/扩展图标栏）与垂直标签侧栏：用 ATBC 的标签栏主色
+     --lwt-accent-color 按 --pm-atbc-strip-alpha 混入透明度，叠在 Mica 上；
+   · 选中标签：用 ATBC 的 tab_selected 色 --tab-selected-bgcolor 按
+     --pm-atbc-tab-alpha 混入透明度（不再用白色罩层）；
+   · 聚焦的地址栏/搜索框：用 tab 色按 --pm-atbc-field-alpha 淡染；
+   · 文字/图标沿用 ATBC 的对比色（--lwt-text-color 等），下拉面板/弹层也交回 ATBC。
+   停用 ATBC 或切回内置主题后 [lwtheme] 消失，自动回到第 0~3 节的纯 Mica 外观。 */
+:root:root[lwtheme] {
+  --pm-atbc-bar: var(--lwt-accent-color, #2b2a33);
+  --pm-atbc-tab: var(--tab-selected-bgcolor, var(--pm-atbc-bar));
+  --pm-strip-tint: color-mix(in srgb, var(--pm-atbc-bar) var(--pm-atbc-strip-alpha), transparent);
+  --pm-layer-tint: color-mix(in srgb, var(--pm-atbc-tab) var(--pm-atbc-tab-alpha), transparent);
+
+  /* 标签文字跟随 ATBC 的对比色；未选中标签用 82% 透明度弱化 */
+  --pm-tab-fg: var(--lwt-text-color, #fbfbfe);
+  --pm-tab-fg-idle: color-mix(in srgb, var(--lwt-text-color, #fbfbfe) 82%, transparent);
+}
+
+/* 顶栏、垂直标签侧栏（#sidebar-main 与 #sidebar-box 是兄弟容器，不会叠加两次） */
+@media (-moz-platform: windows) {
+  :root:root[lwtheme] #navigator-toolbox,
+  :root:root[lwtheme] #sidebar-main,
+  :root:root[lwtheme] #sidebar-box {
+    background-color: var(--pm-strip-tint) !important;
+  }
+}
+
+/* 选中标签：ATBC 的 tab_selected 色半透明叠在染色侧栏/顶栏上 */
+:root:root:root[lwtheme] .tabbrowser-tab:is([selected], [multiselected]) .tab-background {
+  background-color: var(--pm-layer-tint) !important;
+}
+
+/* 聚焦且未展开的地址栏/搜索框：用 ATBC 的 tab 色淡染（配合 ATBC 的对比文字色） */
+:root:root[lwtheme] #urlbar[focused]:not([open]) > .urlbar-background,
+:root:root[lwtheme] #urlbar[focused]:not([open]) > #urlbar-background,
+:root:root[lwtheme] #searchbar-new:is([focused], :focus-within):not([open]) > .urlbar-background,
+:root:root[lwtheme] #searchbar-new:is([focused], :focus-within):not([open]) > #urlbar-background,
+:root:root[lwtheme] #searchbar:focus-within {
+  background-color: color-mix(in srgb, var(--pm-atbc-tab) var(--pm-atbc-field-alpha), transparent) !important;
+}
+
+/* ---- 5. 说明 ------------------------------------------------------------
+   网页区域：以下元素有意不写规则，保持 Firefox 默认不透明：
+     #tabbrowser-tabpanels、.browserContainer、browser[type="content"]
+   下拉面板 / 菜单 / 对话弹层：一律保持原生实色。
+   ------------------------------------------------------------------------- */
