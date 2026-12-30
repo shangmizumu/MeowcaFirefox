@@ -2,7 +2,7 @@
 
 让 Firefox 原生界面“透出 Windows 11 Mica 磨砂背景”的纯 CSS userChrome 主题。不替换、不重排原生 UI：只把标签栏、地址栏、搜索框、书签栏与扩展工具栏透明化，网页内容区保持不透明。
 
-> Meow · Mica，读作“喵卡”。纯 CSS，无脚本、无网络请求、无遥测、不收集任何数据。仅在 GitHub 发布，不上架 AMO（AMO 不接收 userChrome 主题）。当前版本 **0.2.0**。
+> Meow · Mica，读作“喵卡”。纯 CSS，无脚本、无网络请求、无遥测、不收集任何数据。仅在 GitHub 发布，不上架 AMO（AMO 不接收 userChrome 主题）。当前版本 **0.2.1**。
 
 ## 效果范围
 
@@ -122,17 +122,17 @@ MeowcaFirefox 及其安装程序不收集、不存储、不传输任何数据，
 # 需要 Python 3.11+（自带 tkinter）与 PyInstaller；图标生成需要 Pillow
 py -m pip install pyinstaller pillow
 py installer\make_icon.py      # 重新生成 installer\icon.ico（可选）
-powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 0.2.0
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 0.2.1
 ```
 
-`build.ps1` 用 PyInstaller 生成单文件窗口程序 `dist/MeowcaFirefox-0.2.0-installer.exe`（约 11.5 MB，内含 Tkinter 运行时与 4 个 CSS 资源）；中间产物在 `build/`（已忽略）。
+`build.ps1` 用 PyInstaller 生成单文件窗口程序 `dist/MeowcaFirefox-0.2.1-installer.exe`（约 11.5 MB，内含 Tkinter 运行时与 4 个 CSS 资源）；中间产物在 `build/`（已忽略）。
 
 静默模式（脚本 / 测试用，源文件与 exe 均支持）：
 
 ```powershell
-.\dist\MeowcaFirefox-0.2.0-installer.exe --silent --profile "<profile 目录>" --install `
+.\dist\MeowcaFirefox-0.2.1-installer.exe --silent --profile "<profile 目录>" --install `
     --blur 24 --tint-color "#112233" --tint-alpha 30 --scheme dark --scopes tabs,urlbar,toolbars,bookmarks,sidebar
-.\dist\MeowcaFirefox-0.2.0-installer.exe --silent --profile "<profile 目录>" --uninstall
+.\dist\MeowcaFirefox-0.2.1-installer.exe --silent --profile "<profile 目录>" --uninstall
 ```
 
 退出码：`0` 成功，`1` 运行失败，`2` 参数错误。

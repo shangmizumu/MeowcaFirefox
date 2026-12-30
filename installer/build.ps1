@@ -2,7 +2,7 @@
 # Requirements: Python 3.11+ with tkinter (bundled on Windows) and PyInstaller.
 
 param(
-    [string]$Version = '0.2.0'
+    [string]$Version = '0.2.1'
 )
 
 $ErrorActionPreference = 'Stop'

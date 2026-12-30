@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 APP_NAME = "MeowcaFirefox"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 OWN_MARKER = "MeowcaFirefox 入口"
 SETTINGS_FILE = "pure-mica-settings.json"
@@ -718,9 +718,9 @@ class InstallerApp:
         ttk.Label(look, text="模糊度", style="Card.TLabel").grid(row=2, column=0, sticky="w", pady=px(4))
         self.blur_scale = tk.Scale(look, from_=0, to=40, orient="horizontal", variable=self.blur_var,
                                    showvalue=0, command=lambda _v: self._update_blur_label(),
-                                   bg=self.CARD, troughcolor="#d7e2ee", activebackground="#7fb8b1",
-                                   highlightthickness=0, bd=0, sliderrelief="flat", sliderlength=px(16),
-                                   length=px(260), width=px(12))
+                                   bg="#6f9fce", troughcolor="#cfe0f2", activebackground="#3f74ad",
+                                   highlightthickness=0, bd=0, sliderrelief="flat", sliderlength=px(18),
+                                   length=px(260), width=px(14))
         self.blur_scale.grid(row=2, column=1, sticky="ew", pady=px(4))
         self.blur_label.grid(row=2, column=2, sticky="w", padx=(px(10), 0))
 
@@ -737,9 +737,9 @@ class InstallerApp:
         ttk.Label(look, text="底色不透明度", style="Card.TLabel").grid(row=4, column=0, sticky="w", pady=px(4))
         self.alpha_scale = tk.Scale(look, from_=0, to=100, orient="horizontal", variable=self.alpha_var,
                                     showvalue=0, command=lambda _v: self._update_alpha_label(),
-                                    bg=self.CARD, troughcolor="#d7e2ee", activebackground="#7fb8b1",
-                                    highlightthickness=0, bd=0, sliderrelief="flat", sliderlength=px(16),
-                                    length=px(260), width=px(12))
+                                    bg="#6f9fce", troughcolor="#cfe0f2", activebackground="#3f74ad",
+                                    highlightthickness=0, bd=0, sliderrelief="flat", sliderlength=px(18),
+                                    length=px(260), width=px(14))
         self.alpha_scale.grid(row=4, column=1, sticky="ew", pady=px(4))
         self.alpha_label.grid(row=4, column=2, sticky="w", padx=(px(10), 0))
         ttk.Label(look, text="模糊度 0 表示只使用系统 Mica；底色不透明度 0% 表示不额外叠色。",
