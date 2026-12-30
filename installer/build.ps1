@@ -1,27 +1,33 @@
-# Builds the tiny single-file MeowcaFirefox installer using Windows' in-box
-# .NET Framework 4.8 C# compiler (no SDK, no third-party dependencies).
+# Builds the MeowcaFirefox installer with PyInstaller (Tkinter, DPI aware).
+# Requirements: Python 3.11+ with tkinter (bundled on Windows) and PyInstaller.
+
 param(
-    [string]$Version = '0.1.0'
+    [string]$Version = '0.2.0'
 )
 
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
-$csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-if (-not (Test-Path $csc)) { throw "csc.exe not found: $csc" }
-
 $dist = Join-Path $root 'dist'
-New-Item -ItemType Directory -Force -Path $dist | Out-Null
-$out = Join-Path $dist "MeowcaFirefox-$Version-installer.exe"
-$chrome = Join-Path $root 'chrome'
+$build = Join-Path $root 'build'
+New-Item -ItemType Directory -Force -Path $dist, $build | Out-Null
 
-& $csc /nologo /target:winexe /optimize+ /codepage:65001 /utf8output "/out:$out" `
-    /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll `
-    "/resource:$chrome\userChrome.css,MeowcaFirefox.chrome.userChrome.css" `
-    "/resource:$chrome\pure-mica-config.css,MeowcaFirefox.chrome.pure-mica-config.css" `
-    "/resource:$chrome\pure-mica.css,MeowcaFirefox.chrome.pure-mica.css" `
-    (Join-Path $PSScriptRoot 'MeowcaInstaller.cs')
+$name = "MeowcaFirefox-$Version-installer"
+$icon = Join-Path $PSScriptRoot 'icon.ico'
+$iconArgs = @()
+if (Test-Path $icon) { $iconArgs = @('--icon', $icon) }
 
-if ($LASTEXITCODE -ne 0) { throw "csc failed with exit code $LASTEXITCODE" }
+& py -m PyInstaller --noconfirm --clean --onefile --windowed `
+    --name $name `
+    @iconArgs `
+    --distpath $dist --workpath $build --specpath $build `
+    --add-data "$root\chrome\userChrome.css;chrome" `
+    --add-data "$root\chrome\pure-mica.css;chrome" `
+    --add-data "$root\chrome\pure-mica-config.css;chrome" `
+    --add-data "$root\chrome\pure-mica-options.css;chrome" `
+    (Join-Path $PSScriptRoot 'meowca_installer.py')
 
+if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed with exit code $LASTEXITCODE" }
+
+$out = Join-Path $dist ($name + '.exe')
 Write-Host "Built $out ($((Get-Item $out).Length) bytes)"

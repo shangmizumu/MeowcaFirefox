@@ -28,6 +28,15 @@
      --pm-field-focus: rgb(0 0 0 / 28%);
   ---------------------------------------------------------- */
 
+  /* ---- 底色（tint）：在 Mica 之上再叠一层可选的颜色罩 ----
+     0% = 纯 Mica，不叠任何底色；数值越大越接近实色。建议范围 0%–60%。 */
+  --pm-tint-color: #ffffff;
+  --pm-tint-alpha: 0%;
+
+  /* ---- 额外模糊（backdrop-filter）：叠在系统 Mica 之上的二次模糊 ----
+     none = 只使用系统 Mica 原样；想要更强磨砂感可改为 blur(16px) ~ blur(32px)。 */
+  --pm-backdrop-filter: none;
+
   /* ---- ATBC 协同（Adaptive Tab Bar Color 生效时）----
      把 ATBC 按网站取到的颜色按下面比例叠在 Mica 上：
      百分比越小越通透（0% = 纯 Mica），越大越接近 ATBC 原本的实色。

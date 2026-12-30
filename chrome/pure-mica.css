@@ -68,6 +68,18 @@
   }
 }
 
+/* ---- 1.5 底色与额外模糊：作用在顶栏、垂直标签侧栏、侧栏面板 --------------
+   底色 = --pm-tint-color 按 --pm-tint-alpha 混入透明；默认 0% 即纯 Mica。
+   额外模糊 = --pm-backdrop-filter（默认 none）。ATBC 激活时第 4 节会接管底色。 */
+@media (-moz-platform: windows) {
+  :root:root #navigator-toolbox,
+  :root:root #sidebar-main,
+  :root:root #sidebar-box {
+    background-color: color-mix(in srgb, var(--pm-tint-color, #ffffff) var(--pm-tint-alpha, 0%), transparent) !important;
+    backdrop-filter: var(--pm-backdrop-filter, none) !important;
+  }
+}
+
 /* ---- 2. 标签：未选中透明，选中/悬停只叠半透明罩层 ------------------------ */
 /* 标签标题/图标颜色：Firefox 会在标签元素自身上重设文字色变量，根节点覆盖不到，
    这里直接对标签元素本身落色，避免沿用主题写入的白色字 */

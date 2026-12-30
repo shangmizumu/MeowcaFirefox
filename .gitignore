@@ -1,5 +1,12 @@
 dist/
+build/
+__pycache__/
+*.pyc
 *.exe
 *.zip
 .DS_Store
 Thumbs.db
+
+# Local leftovers not part of the repository
+chrome/meowca/
+installer/MeowcaInstaller.cs
