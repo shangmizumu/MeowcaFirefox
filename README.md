@@ -1,8 +1,6 @@
 # MeowcaFirefox
 
-让 Firefox 原生界面“透出 Windows 11 Mica 磨砂背景”的纯 CSS userChrome 主题。不替换、不重排原生 UI：只把标签栏、地址栏、搜索框、书签栏与扩展工具栏透明化，网页内容区保持不透明。
-
-> Meow · Mica，读作“喵卡”。纯 CSS，无脚本、无网络请求、无遥测、不收集任何数据。仅在 GitHub 发布，不上架 AMO（AMO 不接收 userChrome 主题）。当前版本 **0.2.1**。
+让 Firefox 原生界面“透出 Windows 11 Mica 磨砂背景”的纯 CSS userChrome 主题，只把标签栏、地址栏、搜索框、书签栏与扩展工具栏透明化，网页内容区保持不透明。
 
 ## 效果范围
 
@@ -20,10 +18,10 @@
 ## 系统要求
 
 - **Windows 11**（Mica 仅 Windows 11 提供）
-- **Firefox 149.0**（pre-Nova 界面，主题本体已由用户实机验证；其他版本未测试，Nova 新界面不适用）
+- **Firefox 149.0**
 - `about:config` 中已开启：
   - `widget.windows.mica` = `true`（必需）
-  - `widget.windows.mica.toplevel-backdrop` = `1`（推荐，本机验证环境使用）
+  - `widget.windows.mica.toplevel-backdrop` = `1`
 - Windows 设置 → 个性化 → 颜色 → 透明效果 已开启
 - 可选搭配：ATBC 4.2.0、垂直标签（`sidebar.verticalTabs=true`、`sidebar.revamp=true`）、导航栏内搜索框（`#searchbar-new`）、书签栏常显
 - 如需加载 userChrome 主题：`toolkit.legacyUserProfileCustomizations.stylesheets` = `true`（安装程序会自动写入 `user.js`）
@@ -98,19 +96,6 @@
 | `--pm-atbc-field-alpha` | `55%` | ATBC 生效时聚焦输入框淡染不透明度 |
 
 作用域由 `chrome/pure-mica-options.css` 控制（通常由安装程序生成；默认无覆盖规则，表示全部启用）。黑暗配色备选值见配置文件中注释。
-
-## 已验证与未验证
-
-已在 **Windows 11 + Firefox 149.0** 由用户实机验证：
-
-- 纯 Mica 模式（未启用 ATBC / 无动态主题）：顶栏、地址栏、搜索框、书签栏、扩展图标区、垂直标签侧栏全部透出 Mica 模糊；选中标签与文字可读；网页保持不透明
-- ATBC 4.2.0 协同：页面主色按比例叠为半透明染色，文字清晰，网页本身不被染色
-- 新版搜索框 `#searchbar-new` 与地址栏一致透出 Mica
-- 安全审计：主题为纯 CSS，无 `@import` 远程资源、无 `url()`、无 JS、无隐藏安全标识 UI 的规则
-
-0.2.0 新增能力中：安装程序已在本机实测静默安装/卸载、旧版备份识别与恢复、DPI 125% 界面截图检查；**模糊度（`backdrop-filter`）、底色叠加与作用域覆盖在 Firefox 中的实际观感尚未截图验证**，它们保持默认值时与原验证版本完全一致（`--pm-tint-alpha: 0%`、`--pm-backdrop-filter: none`、无作用域覆盖）。
-
-以下场景未逐一截图验证，可能需要在你的环境中微调：横向标签布局、`[open]` 展开态下拉、侧栏面板（书签 / 历史）、标签组、多选堆叠标签、全屏 F11、最大化 / 还原切换、深色 Mica、Firefox 其他版本。
 
 ## 隐私
 
