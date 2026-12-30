@@ -1,145 +1,147 @@
 # MeowcaFirefox
 
-让 Firefox 原生界面“透出 Windows 11 Mica 磨砂背景”的纯 CSS userChrome 主题，只把标签栏、地址栏、搜索框、书签栏与扩展工具栏透明化，网页内容区保持不透明。
+[中文](./README.zh-CN.md) / [English](./README.md)
 
-## 效果范围
+A pure-CSS userChrome theme that lets Firefox's native UI "reveal the Windows 11 Mica frosted backdrop". It only makes the tab bar, address bar, search box, bookmarks bar and extensions toolbar transparent, while the web content area stays opaque.
 
-| 表面 | 行为 |
+## What it themes
+
+| Surface | Behaviour |
 | --- | --- |
-| 标签栏 | 垂直标签侧栏与横向标签栏透出 Mica；选中/悬停标签仅叠加半透明罩层与细描边 |
-| 地址栏（URL） | 静止透明；聚焦未展开时淡染；展开的下拉结果保持原生实色，保证可读 |
-| 搜索框 | 同时适配新版 `#searchbar-new` 与旧版 `#searchbar` |
-| 书签栏 | 透明 |
-| 扩展工具栏 | 透明，扩展图标直接落在 Mica 上 |
-| 网页内容区 | **不透明**，不受影响 |
-| 下拉面板 / 菜单 / 弹层 | 保持原生实色 |
-| ATBC 协同 | 可选：安装 [Adaptive Tab Bar Color](https://addons.mozilla.org/firefox/addon/adaptive-tab-bar-colour/) 后，按页面主色以可调不透明度叠在 Mica 上；停用 ATBC 自动回到纯 Mica 外观 |
+| Tab bar | Vertical tab sidebar and horizontal tab strip reveal Mica; selected/hovered tabs only add a translucent overlay and a thin outline |
+| Address bar (URL) | Transparent at rest; tinted when focused but not expanded; the expanded dropdown stays natively opaque for readability |
+| Search box | Supports both the new `#searchbar-new` and the legacy `#searchbar` |
+| Bookmarks bar | Transparent |
+| Extensions toolbar | Transparent; extension icons sit directly on Mica |
+| Web content area | **Opaque**, unaffected |
+| Dropdown panels / menus / popups | Stay natively opaque |
+| ATBC integration | Optional: with [Adaptive Tab Bar Color](https://addons.mozilla.org/firefox/addon/adaptive-tab-bar-colour/) installed, the page colour is layered over Mica at a configurable opacity; disabling ATBC automatically returns to the pure Mica look |
 
-## 系统要求
+## Requirements
 
-- **Windows 11**（Mica 仅 Windows 11 提供）
+- **Windows 11** (Mica is only available on Windows 11)
 - **Firefox 149.0**
-- `about:config` 中已开启：
-  - `widget.windows.mica` = `true`（必需）
+- Enabled in `about:config`:
+  - `widget.windows.mica` = `true` (required)
   - `widget.windows.mica.toplevel-backdrop` = `1`
-- Windows 设置 → 个性化 → 颜色 → 透明效果 已开启
-- 可选搭配：ATBC 4.2.0、垂直标签（`sidebar.verticalTabs=true`、`sidebar.revamp=true`）、导航栏内搜索框（`#searchbar-new`）、书签栏常显
-- 如需加载 userChrome 主题：`toolkit.legacyUserProfileCustomizations.stylesheets` = `true`（安装程序会自动写入 `user.js`）
+- Windows Settings → Personalisation → Colours → Transparency effects turned on
+- Optional companions: ATBC 4.2.0, vertical tabs (`sidebar.verticalTabs=true`, `sidebar.revamp=true`), search box in the navigation bar (`#searchbar-new`), bookmarks bar always shown
+- To load a userChrome theme: `toolkit.legacyUserProfileCustomizations.stylesheets` = `true` (the installer adds this to `user.js` automatically)
 
-## 安装
+## Installation
 
-### 方式一：安装程序（推荐）
+### Option 1: Installer (recommended)
 
-1. 从 GitHub Releases 下载 `MeowcaFirefox-<version>-installer.exe`（单文件，自带 Tkinter 运行时，无需安装 Python）
-2. **完全关闭 Firefox**，双击运行安装程序
-3. 选择 Firefox 配置文件，按需调整外观与作用域，点击“安装 / 更新主题”
-4. 重新启动 Firefox
+1. Download `MeowcaFirefox-<version>-installer.exe` from GitHub Releases (single file, bundles the Tkinter runtime, no Python installation needed)
+2. **Close Firefox completely**, then double-click the installer
+3. Choose a Firefox profile, adjust appearance and scope as needed, and click "Install / Update theme"
+4. Restart Firefox
 
-安装程序界面（Tkinter，适配 Windows DPI 缩放）提供：
+The installer UI (Tkinter, DPI-scaling aware) offers:
 
-- **配置文件选择**：自动读取 `profiles.ini`，默认选中 `[Install…] Default` 指向的配置文件；已安装过本主题的配置会优先选中并回填上次设置。
-- **明暗方案**：浅色 Mica / 深色 Mica（同步切换文字、弹层与标签配色）。
-- **模糊度**：0–40 px，对应 `--pm-backdrop-filter`（`0` = 仅使用系统 Mica 原样，即 `none`）。
-- **底色**：任意颜色 + 0–100% 不透明度，对应 `--pm-tint-color` / `--pm-tint-alpha`（默认 `#ffffff` / `0%`，即不额外叠色）。
-- **作用域**：标签栏（含垂直标签侧栏）、地址栏与搜索框、导航栏与扩展工具栏、书签栏、侧栏面板。取消勾选的作用域由 `pure-mica-options.css` 覆盖回不透明中性底色。
+- **Profile selection**: reads `profiles.ini` automatically, defaults to the profile pointed to by `[Install…] Default`, and prefers a profile that already has this theme installed while restoring its previous settings.
+- **Colour scheme**: Light Mica / Dark Mica (also switches text, panel and tab colours).
+- **Blur**: 0–40 px, mapped to `--pm-backdrop-filter` (`0` = keep the system Mica as-is, i.e. `none`).
+- **Tint**: any colour + 0–100% opacity, mapped to `--pm-tint-color` / `--pm-tint-alpha` (default `#ffffff` / `0%`, i.e. no extra colour overlay).
+- **Scope**: tab bar (including vertical tab sidebar), address bar and search box, navigation and extensions toolbar, bookmarks bar, sidebar panel. Unchecked scopes are overridden back to an opaque neutral background by `pure-mica-options.css`.
 
-安装程序会：
+The installer will:
 
-- 将 `pure-mica.css`、`pure-mica-config.css`、`pure-mica-options.css` 写入 `<profile>/chrome/`，并写入记录本次选项的 `pure-mica-settings.json`；
-- 生成 `<profile>/chrome/userChrome.css` 入口（依次导入配置、主题、作用域覆盖）；
-- 若已有 `userChrome.css`，且不是本安装程序生成的入口，会先备份为 `userChrome.css.meowca-backup`（已有备份不覆盖）；
-- 清理 0.1.0 版本遗留的 `chrome/meowca/` 子目录；
-- 在 `<profile>/user.js` 中补充 `toolkit.legacyUserProfileCustomizations.stylesheets = true`（已有该首选项时不重复写入）。
+- write `pure-mica.css`, `pure-mica-config.css` and `pure-mica-options.css` into `<profile>/chrome/`, plus `pure-mica-settings.json` recording the chosen options;
+- generate the `<profile>/chrome/userChrome.css` entry point (importing configuration, theme and scope overrides in order);
+- if a `userChrome.css` already exists and was not generated by this installer, back it up as `userChrome.css.meowca-backup` first (an existing backup is never overwritten);
+- clean up the `chrome/meowca/` subdirectory left by version 0.1.0;
+- add `toolkit.legacyUserProfileCustomizations.stylesheets = true` to `<profile>/user.js` (not duplicated if the preference already exists).
 
-安装程序不联网、不写注册表、不常驻后台。因未做代码签名，首次运行可能出现 SmartScreen 提示，选择“更多信息 → 仍要运行”即可。
+The installer does not access the network, does not write to the registry and does not stay running in the background. Since it is not code-signed, SmartScreen may warn on first launch — choose "More info → Run anyway".
 
-### 方式二：手动安装
+### Option 2: Manual installation
 
-1. 将本仓库 `chrome/` 下的 `pure-mica.css`、`pure-mica-config.css`、`pure-mica-options.css` 复制到 `<profile>/chrome/`；
-2. 将 `chrome/userChrome.css` 复制到 `<profile>/chrome/userChrome.css`（若已有同名文件请先备份）；
-3. 在 `about:config` 中把 `toolkit.legacyUserProfileCustomizations.stylesheets` 设为 `true`；
-4. 重启 Firefox。
+1. Copy `pure-mica.css`, `pure-mica-config.css` and `pure-mica-options.css` from `chrome/` in this repository into `<profile>/chrome/`;
+2. Copy `chrome/userChrome.css` to `<profile>/chrome/userChrome.css` (back up any existing file with the same name first);
+3. Set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` in `about:config`;
+4. Restart Firefox.
 
-`<profile>` 可通过 `about:support` 的“配置文件夹”找到，通常位于 `%APPDATA%\Mozilla\Firefox\Profiles\<随机前缀>.<配置名>\`。
+`<profile>` can be found via "Profile Folder" in `about:support`, usually under `%APPDATA%\Mozilla\Firefox\Profiles\<random-prefix>.<profile-name>\`.
 
-## 卸载 / 回滚
+## Uninstall / rollback
 
-- **安装程序**：打开安装程序，选择对应配置文件，点击“卸载并恢复”。将：
-  1. 删除 `chrome/` 下的 `pure-mica*.css`、`pure-mica-options.css`、`pure-mica-settings.json` 与残留的 `chrome/meowca/` 旧目录；
-  2. 若 `userChrome.css` 是本安装程序生成的入口，则删除它，并按优先级寻找**真正的旧版备份**自动恢复：
+- **Installer**: open the installer, select the profile and click "Uninstall and restore". It will:
+  1. delete `pure-mica*.css`, `pure-mica-options.css` and `pure-mica-settings.json` from `chrome/`, plus any leftover `chrome/meowca/` directory;
+  2. if `userChrome.css` is the entry point generated by this installer, delete it and automatically find the **real previous backup** in this priority order:
      - `userChrome.css.meowca-backup` → `userChrome.foxmica.css.bak` → `userChrome.css.bak` → `userChrome.css.backup` → `userChrome.bak`
-     - 备份内容若本身还是 Meowca 旧入口（含 `MeowcaFirefox` 或导入 `pure-mica.css`），会自动跳过继续找更早的备份；
-     - 若最终恢复的是旧版 FoxMica 备份 `userChrome.foxmica.css.bak`（上一个 agent 使用的非标准命名），并且当前没有 `userContent.css`，还会把 `userContent.disabled.foxmica.bak`（或 `userContent.foxmica.css.bak`）恢复为 `userContent.css`；
-     - 若找不到任何可用备份，则只移除入口并如实提示“当前没有 userChrome.css”。
-  3. 从 `user.js` 中移除安装程序写入的带标记首选项行；若 `user.js` 因此变空，则删除该文件恢复原状。
-- **手动**：删除上述三个 CSS 与 `userChrome.css`，恢复你自己的备份；在 `about:config` 中按需关闭 `toolkit.legacyUserProfileCustomizations.stylesheets`；重启 Firefox。
+     - backups whose content is itself an old Meowca entry (containing `MeowcaFirefox` or importing `pure-mica.css`) are skipped automatically while it keeps looking for an older backup;
+     - if the restored file is the legacy FoxMica backup `userChrome.foxmica.css.bak` (a non-standard name used by an earlier setup) and there is currently no `userContent.css`, it also restores `userContent.disabled.foxmica.bak` (or `userContent.foxmica.css.bak`) to `userContent.css`;
+     - if no usable backup exists, it only removes the entry point and reports truthfully that there is no `userChrome.css`;
+  3. remove the marked preference line written by the installer from `user.js`; if `user.js` becomes empty as a result, it is deleted to restore the original state.
+- **Manual**: delete the three CSS files above and `userChrome.css`, restore your own backup; turn off `toolkit.legacyUserProfileCustomizations.stylesheets` in `about:config` if desired; restart Firefox.
 
-## 调参
+## Configuration
 
-所有可调项集中在 `chrome/pure-mica-config.css`（安装后位于 `<profile>/chrome/pure-mica-config.css`），修改保存并重启 Firefox 生效；也可以直接用安装程序界面调整后重新“安装 / 更新主题”。
+All tunables live in `chrome/pure-mica-config.css` (after installation, `<profile>/chrome/pure-mica-config.css`). Edit, save and restart Firefox to apply; alternatively adjust the options in the installer UI and click "Install / Update theme" again.
 
-| 变量 | 默认值 | 含义 |
+| Variable | Default | Meaning |
 | --- | --- | --- |
-| `--pm-color-scheme` | `light` | 界面明暗方案：`light` 或 `dark`（跟随 Windows“应用模式”） |
-| `--pm-ink` | `#15141a` | 无动态主题时的主文字 / 图标色 |
-| `--pm-ink-muted` | `#52525e` | 次要文字（未选中标签等） |
-| `--pm-panel` | `#ffffff` | 弹层 / 下拉 / 普通输入框的中性实色底 |
-| `--pm-tab-selected` | `rgb(255 255 255 / 60%)` | 选中标签罩层 |
-| `--pm-tab-ring` | `rgb(0 0 0 / 8%)` | 选中标签 1px 内描边 |
-| `--pm-tab-hover` | `rgb(255 255 255 / 32%)` | 未选中标签悬停罩层 |
-| `--pm-field-focus` | `rgb(255 255 255 / 62%)` | 聚焦未展开的地址栏 / 搜索框淡染 |
-| `--pm-tint-color` | `#ffffff` | 底色（tint）颜色；ATBC 生效时由 ATBC 配色接管 |
-| `--pm-tint-alpha` | `0%` | 底色不透明度：`0%` = 纯 Mica，建议 0%–60% |
-| `--pm-backdrop-filter` | `none` | 额外模糊：`none` 或 `blur(16px)`–`blur(32px)` 等 |
-| `--pm-atbc-strip-alpha` | `35%` | ATBC 生效时顶栏 / 侧栏主色不透明度（0% = 纯 Mica） |
-| `--pm-atbc-tab-alpha` | `45%` | ATBC 生效时选中标签染色不透明度 |
-| `--pm-atbc-field-alpha` | `55%` | ATBC 生效时聚焦输入框淡染不透明度 |
+| `--pm-color-scheme` | `light` | UI colour scheme: `light` or `dark` (follow Windows "app mode") |
+| `--pm-ink` | `#15141a` | Primary text / icon colour without a dynamic theme |
+| `--pm-ink-muted` | `#52525e` | Secondary text (unselected tabs etc.) |
+| `--pm-panel` | `#ffffff` | Opaque neutral background for popups / dropdowns / ordinary fields |
+| `--pm-tab-selected` | `rgb(255 255 255 / 60%)` | Selected tab overlay |
+| `--pm-tab-ring` | `rgb(0 0 0 / 8%)` | 1px inner outline on the selected tab |
+| `--pm-tab-hover` | `rgb(255 255 255 / 32%)` | Hover overlay on unselected tabs |
+| `--pm-field-focus` | `rgb(255 255 255 / 62%)` | Tint on a focused, unexpanded address bar / search box |
+| `--pm-tint-color` | `#ffffff` | Tint colour; overridden by ATBC colours when ATBC is active |
+| `--pm-tint-alpha` | `0%` | Tint opacity: `0%` = pure Mica, 0%–60% recommended |
+| `--pm-backdrop-filter` | `none` | Extra blur: `none` or `blur(16px)`–`blur(32px)` etc. |
+| `--pm-atbc-strip-alpha` | `35%` | Opacity of the ATBC strip/sidebar colour (0% = pure Mica) |
+| `--pm-atbc-tab-alpha` | `45%` | Opacity of the ATBC selected-tab tint |
+| `--pm-atbc-field-alpha` | `55%` | Opacity of the ATBC tint on focused fields |
 
-作用域由 `chrome/pure-mica-options.css` 控制（通常由安装程序生成；默认无覆盖规则，表示全部启用）。黑暗配色备选值见配置文件中注释。
+Scope is controlled by `chrome/pure-mica-options.css` (usually generated by the installer; by default it contains no override rules, meaning everything is enabled). Alternative dark-scheme values are in comments in the config file.
 
-## 隐私
+## Privacy
 
-MeowcaFirefox 及其安装程序不收集、不存储、不传输任何数据，不发起网络请求。详见 [隐私政策](https://shangmizumu.github.io/privacy/meowcafirefox/)。
+MeowcaFirefox and its installer do not collect, store or transmit any data and make no network requests. See the [privacy policy](https://shangmizumu.github.io/privacy/meowcafirefox/) for details.
 
-## 开发与构建
+## Development and build
 
 ```powershell
-# 需要 Python 3.11+（自带 tkinter）与 PyInstaller；图标生成需要 Pillow
+# Requires Python 3.11+ (with tkinter) and PyInstaller; generating the icon requires Pillow
 py -m pip install pyinstaller pillow
-py installer\make_icon.py      # 重新生成 installer\icon.ico（可选）
+py installer\make_icon.py      # regenerate installer\icon.ico (optional)
 powershell -ExecutionPolicy Bypass -File installer\build.ps1 -Version 0.2.1
 ```
 
-`build.ps1` 用 PyInstaller 生成单文件窗口程序 `dist/MeowcaFirefox-0.2.1-installer.exe`（约 11.5 MB，内含 Tkinter 运行时与 4 个 CSS 资源）；中间产物在 `build/`（已忽略）。
+`build.ps1` uses PyInstaller to produce a single-file windowed executable `dist/MeowcaFirefox-0.2.1-installer.exe` (about 11.5 MB, bundling the Tkinter runtime and 4 CSS resources); intermediate files go to `build/` (ignored).
 
-静默模式（脚本 / 测试用，源文件与 exe 均支持）：
+Silent mode (for scripts / tests; supported by both the script and the exe):
 
 ```powershell
-.\dist\MeowcaFirefox-0.2.1-installer.exe --silent --profile "<profile 目录>" --install `
+.\dist\MeowcaFirefox-0.2.1-installer.exe --silent --profile "<profile directory>" --install `
     --blur 24 --tint-color "#112233" --tint-alpha 30 --scheme dark --scopes tabs,urlbar,toolbars,bookmarks,sidebar
-.\dist\MeowcaFirefox-0.2.1-installer.exe --silent --profile "<profile 目录>" --uninstall
+.\dist\MeowcaFirefox-0.2.1-installer.exe --silent --profile "<profile directory>" --uninstall
 ```
 
-退出码：`0` 成功，`1` 运行失败，`2` 参数错误。
+Exit codes: `0` success, `1` runtime failure, `2` invalid arguments.
 
-## 目录结构
+## Repository layout
 
 ```text
 MeowcaFirefox/
 ├─ chrome/
-│  ├─ userChrome.css          入口（@import 配置、主题本体、作用域覆盖）
-│  ├─ pure-mica-config.css    用户配置（可调变量）
-│  ├─ pure-mica.css           主题本体
-│  └─ pure-mica-options.css   作用域覆盖（安装程序按勾选生成）
+│  ├─ userChrome.css          Entry point (@import config, theme, scope overrides)
+│  ├─ pure-mica-config.css    User configuration (tunable variables)
+│  ├─ pure-mica.css           Theme itself
+│  └─ pure-mica-options.css   Scope overrides (generated from installer checkboxes)
 ├─ installer/
-│  ├─ meowca_installer.py     Tkinter 安装/卸载程序（DPI 适配 + 静默 CLI）
-│  ├─ build.ps1               PyInstaller 构建脚本
-│  ├─ make_icon.py            生成 icon.ico
-│  └─ icon.ico                安装程序图标
+│  ├─ meowca_installer.py     Tkinter install/uninstall app (DPI aware + silent CLI)
+│  ├─ build.ps1               PyInstaller build script
+│  ├─ make_icon.py            Generates icon.ico
+│  └─ icon.ico                Installer icon
 ├─ LICENSE                    MIT
 └─ README.md
 ```
 
-## 声明
+## Disclaimer
 
-本项目为独立作品，与 Mozilla、FoxMica、FoxOne 均无关联；“Firefox”为 Mozilla Foundation 的商标。早期曾参考并保留了本机原有的 FoxMica 资产用于回滚，本仓库不包含这些文件，仅包含验证通过的 `pure-mica.css` 派生主题。
+This is an independent project, not affiliated with Mozilla, FoxMica or FoxOne; "Firefox" is a trademark of the Mozilla Foundation. Early on, the existing local FoxMica assets were referenced and kept for rollback; this repository does not contain those files, only the verified `pure-mica.css` derived theme.
